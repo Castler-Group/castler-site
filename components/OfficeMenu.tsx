@@ -34,7 +34,7 @@ export function OfficeMenu({
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block px-5 py-3 text-left font-mono text-xs font-bold uppercase tracking-wide transition-all duration-200 active:scale-[0.97] ${
+                  className={`block px-5 py-3 text-left font-mono text-xs font-semibold uppercase tracking-wide transition-all duration-200 active:scale-[0.97] ${
                     isActive
                       ? "bg-ink text-paper"
                       : "text-ink hover:translate-x-1 hover:bg-paper-2"

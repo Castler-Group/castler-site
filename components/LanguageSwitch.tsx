@@ -39,7 +39,7 @@ export function LanguageSwitch({ tone = "ink" }: { tone?: "ink" | "cream" }) {
                   router.replace(pathname, { locale: l });
                   setOpen(false);
                 }}
-                className={`block w-full px-5 py-3 text-left font-mono text-xs font-bold uppercase tracking-wide transition-all duration-200 active:scale-[0.97] ${
+                className={`block w-full px-5 py-3 text-left font-mono text-xs font-semibold uppercase tracking-wide transition-all duration-200 active:scale-[0.97] ${
                   l === locale ? "bg-ink text-paper" : "text-ink hover:translate-x-1 hover:bg-paper-2"
                 }`}
               >

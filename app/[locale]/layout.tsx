@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Space_Mono } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -18,12 +18,6 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 const poppins = Poppins({
@@ -62,7 +56,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${spaceMono.variable} ${poppins.variable} h-full`}>
+    <html lang={locale} className={`${inter.variable} ${poppins.variable} h-full`}>
       <body className="min-h-full flow-root bg-ink text-ink antialiased">
         <GoogleAnalytics />
         <NextIntlClientProvider messages={messages}>

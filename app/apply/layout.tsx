@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Space_Mono } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SITE_URL } from "@/lib/siteConfig";
 import "../globals.css";
@@ -8,12 +8,6 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 const poppins = Poppins({
@@ -41,7 +35,7 @@ export const metadata: Metadata = {
  */
 export default function ApplyLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uz" className={`${inter.variable} ${spaceMono.variable} ${poppins.variable} h-full`}>
+    <html lang="uz" className={`${inter.variable} ${poppins.variable} h-full`}>
       <body className="min-h-full bg-ink text-paper antialiased">
         <GoogleAnalytics />
         {children}
