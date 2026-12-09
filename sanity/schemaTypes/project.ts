@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { validateSlug } from "./slugValidation";
 
 export default defineType({
   name: "project",
@@ -10,7 +11,7 @@ export default defineType({
       name: "slug",
       type: "slug",
       options: { source: "title", maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      validation: validateSlug,
     }),
     defineField({
       name: "location",

@@ -5,16 +5,21 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import type { Project } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
+import { useFrameRatio } from "@/lib/useFrameRatio";
+import { FullRenderImage } from "./FullRenderImage";
 import { ArrowRightIcon } from "./icons";
 import { ProjectImage } from "./ProjectImage";
 
 const SLIDE_DURATION_MS = 3000;
+// The usual desktop frame (80vh tall, container-wide) is roughly 16:9.
+const DESKTOP_FRAME_RATIO = 16 / 9;
 
 export function HeroCarousel({ slides }: { slides: Project[] }) {
   const t = useTranslations("Home");
   const tCategories = useTranslations("Categories");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [frameRef, frameRatio] = useFrameRatio<HTMLDivElement>();
   const slide = slides[index];
 
   useEffect(() => {
@@ -35,6 +40,7 @@ export function HeroCarousel({ slides }: { slides: Project[] }) {
   return (
     <div className="relative">
       <div
+        ref={frameRef}
         className="relative h-[72vh] min-h-[440px] w-full overflow-hidden rounded-t-2xl sm:h-[80vh] sm:min-h-[420px] sm:rounded-3xl"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -53,14 +59,21 @@ export function HeroCarousel({ slides }: { slides: Project[] }) {
             dragElastic={0.15}
             onDragEnd={handleDragEnd}
           >
-            <ProjectImage
-              slug={s.slug}
-              title={s.title}
-              image={s.image}
-              objectPosition={s.objectPosition}
-              priority
-              className="pointer-events-none h-full w-full"
-            />
+            <div className="pointer-events-none h-full w-full">
+              {s.image ? (
+                <FullRenderImage
+                  src={s.image}
+                  alt={s.title}
+                  priority
+                  objectPosition={s.objectPosition}
+                  imageRatio={s.imageDimensions && s.imageDimensions.width / s.imageDimensions.height}
+                  frameRatio={frameRatio}
+                  desktopFrameRatio={DESKTOP_FRAME_RATIO}
+                />
+              ) : (
+                <ProjectImage slug={s.slug} title={s.title} className="h-full w-full" />
+              )}
+            </div>
           </motion.div>
         ))}
 

@@ -122,6 +122,7 @@ export const categories: ProjectCategory[] = ["architecture", "interior", "urban
 interface RawHeroSlide {
   project: RawProject;
   imageOverride?: string;
+  imageOverrideDimensions?: { width: number; height: number };
   objectPositionOverride?: string;
 }
 
@@ -132,6 +133,7 @@ export async function getHeroProjects(): Promise<Project[]> {
     `*[_type == "homeSettings"][0].heroProjects[]{
       "project": project->${PROJECT_PROJECTION},
       "imageOverride": imageOverride.asset->url,
+      "imageOverrideDimensions": imageOverride.asset->metadata.dimensions,
       objectPositionOverride,
     }`,
   );
@@ -140,7 +142,13 @@ export async function getHeroProjects(): Promise<Project[]> {
       .filter((slide) => slide.project)
       .map(async (slide) => {
         const project = await toProject(slide.project, locale, slide.objectPositionOverride);
-        return slide.imageOverride ? { ...project, image: slide.imageOverride } : project;
+        return slide.imageOverride
+          ? {
+              ...project,
+              image: slide.imageOverride,
+              imageDimensions: slide.imageOverrideDimensions ?? project.imageDimensions,
+            }
+          : project;
       }),
   );
 }

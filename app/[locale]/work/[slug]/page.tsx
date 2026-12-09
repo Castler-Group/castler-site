@@ -122,6 +122,7 @@ export default async function ProjectPage({
             slug={project.slug}
             title={project.title}
             image={project.image}
+            dimensions={project.imageDimensions}
             className="aspect-[4/3] sm:aspect-[16/10]"
           />
           {galleryImages.length > 0 && (
